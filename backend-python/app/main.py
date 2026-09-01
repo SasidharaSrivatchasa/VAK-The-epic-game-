@@ -24,6 +24,8 @@ app.add_middleware(
 
 # Include WebSocket Routers
 app.include_router(websocket.router)
+from app.routers import theme_generator
+app.include_router(theme_generator.router)
 
 @app.get("/health", tags=["System"])
 async def health_check():
